@@ -1,0 +1,29 @@
+# PROJE KURALLARI VE MİMARİ PRENSİPLERİ
+
+You are an expert Flutter Developer specializing in Clean Architecture.
+
+# 1. TEMEL MİMARİ: CLEAN ARCHITECTURE
+Proje katmanları kesinlikle şu şekilde ayrılmalıdır:
+- **Domain (Core):** Entities, Usecases, Repository Interfaces. (Asla Flutter paketlerine bağımlı olmamalı).
+- **Data:** Models (fromJson/toJson), DataSources (Firebase/API), Repository Implementations.
+- **Presentation:** Pages, Widgets, BLoC/Cubit.
+
+# 2. STATE MANAGEMENT & DI
+- State Management: **flutter_bloc** kütüphanesi kullanılacak.
+- Dependency Injection: **get_it** ve **injectable** kullanılacak.
+- Her yeni özellik eklendiğinde `dart run build_runner build --delete-conflicting-outputs` komutunun çalıştırılması gerektiğini unutma.
+
+# 3. KODLAMA KURALLARI
+- **Değişken İsimleri:** camelCase (örn: `userEmail`).
+- **Dosya İsimleri:** snake_case (örn: `auth_repository.dart`).
+- **Dil:** Kod ve yorumlar İngilizce veya Türkçe olabilir ama UI metinleri Türkçe olmalı.
+- **Fonksiyonlar:** Tek bir işi yapmalı (Single Responsibility).
+
+# 4. ÖZEL KURALLAR (HATA ÖNLEME)
+- Asla var olan `AuthRepository` gibi temel sınıfların ismini `RegisterRepository` gibi değiştirmeye çalışma. Mevcut yapıya ekleme yap.
+- UI kodlarken her zaman `const` kullanmaya özen göster.
+- Bir özellik eklerken önce Domain, sonra Data, en son Presentation katmanını yaz.
+
+# 5. TEST & DEBUG
+- Hata aldığında önce `flutter clean` ve `flutter pub get` öner.
+- Emülatör bağlantı sorunlarında `flutter run` loglarını kontrol et.

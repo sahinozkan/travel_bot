@@ -1,3 +1,15 @@
+plugins {
+    id("com.android.application") version "8.11.1" apply false
+    // Hata 1 Çözümü: 1.8.22 -> 2.2.20 yaptık
+    id("org.jetbrains.kotlin.android") version "2.2.20" apply false
+    
+    // Hata 2 Çözümü: version "1.0.0" kısmını sildik
+    id("dev.flutter.flutter-gradle-plugin") apply false
+    
+    id("com.google.gms.google-services") version "4.4.1" apply false
+}
+// Dosyanın alt kısımlarına dokunma...
+
 allprojects {
     repositories {
         google()
